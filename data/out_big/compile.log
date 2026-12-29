@@ -1,0 +1,603 @@
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 1
+
+
+   HAL/S COMPILER PHASE 1 -- VERSION OF JUNE 8, 2024.  CLOCK TIME = 21:14:0.00.
+
+
+TODAY IS DECEMBER 29, 2026.  CLOCK TIME = 16:46:44.40.
+ 
+ PARM FIELD: SRN,LISTING2,HALMAT,NOTABLES
+
+
+ COMPLETE LIST OF COMPILE-TIME OPTIONS IN EFFECT
+
+
+       *** TYPE 1 OPTIONS ***
+ 
+        NOADDRS
+        NODECK
+        NODUMP
+          HALMAT
+        NOHIGHOPT
+          LFXI
+        NOLIST
+          LISTING2
+          MICROCODE
+        NOREGOPT
+        NOSDL
+        NOSREF
+          SRN
+        NOTABDMP
+        NOTABLES
+        NOTABLST
+        NOTEMPLATE
+        NOVARSYM
+          ZCON
+
+
+       *** TYPE 2 OPTIONS ***
+ 
+       BLOCKSUM = 400
+       CARDTYPE = 
+       COMPUNIT = 0
+            DSR = 1
+      LABELSIZE = 1200
+         LINECT = 59
+     LITSTRINGS = 2000
+      MACROSIZE = 500
+           MFID = 
+          PAGES = 2500
+        SYMBOLS = 200
+          TITLE = 
+       XREFSIZE = 2000
+ 
+
+ *** NO LANGUAGE SUBSET IN EFFECT ***
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 2
+   SRN STMT                                                                  SOURCE                                                                  REVISION
+
+
+
+          1 M| T_BIG:                                                                                              |T_BIG
+          1 M| PROGRAM;                                                                                            |T_BIG
+          2 M|   DECLARE INTEGER, N;                                                                               |T_BIG
+          3 M|   N = 0;                                                                                            |T_BIG
+          4 M|   N = N + 1;                                                                                        |T_BIG
+          5 M|   N = N + 1;                                                                                        |T_BIG
+          6 M|   N = N + 1;                                                                                        |T_BIG
+          7 M|   N = N + 1;                                                                                        |T_BIG
+          8 M|   N = N + 1;                                                                                        |T_BIG
+          9 M|   N = N + 1;                                                                                        |T_BIG
+         10 M|   N = N + 1;                                                                                        |T_BIG
+         11 M|   N = N + 1;                                                                                        |T_BIG
+         12 M|   N = N + 1;                                                                                        |T_BIG
+         13 M|   N = N + 1;                                                                                        |T_BIG
+         14 M|   N = N + 1;                                                                                        |T_BIG
+         15 M|   N = N + 1;                                                                                        |T_BIG
+         16 M|   N = N + 1;                                                                                        |T_BIG
+         17 M|   N = N + 1;                                                                                        |T_BIG
+         18 M|   N = N + 1;                                                                                        |T_BIG
+         19 M|   N = N + 1;                                                                                        |T_BIG
+         20 M|   N = N + 1;                                                                                        |T_BIG
+         21 M|   N = N + 1;                                                                                        |T_BIG
+         22 M|   N = N + 1;                                                                                        |T_BIG
+         23 M|   N = N + 1;                                                                                        |T_BIG
+         24 M|   N = N + 1;                                                                                        |T_BIG
+         25 M|   N = N + 1;                                                                                        |T_BIG
+         26 M|   N = N + 1;                                                                                        |T_BIG
+         27 M|   N = N + 1;                                                                                        |T_BIG
+         28 M|   N = N + 1;                                                                                        |T_BIG
+         29 M|   N = N + 1;                                                                                        |T_BIG
+         30 M|   N = N + 1;                                                                                        |T_BIG
+         31 M|   N = N + 1;                                                                                        |T_BIG
+         32 M|   N = N + 1;                                                                                        |T_BIG
+         33 M|   N = N + 1;                                                                                        |T_BIG
+         34 M|   N = N + 1;                                                                                        |T_BIG
+         35 M|   N = N + 1;                                                                                        |T_BIG
+         36 M|   N = N + 1;                                                                                        |T_BIG
+         37 M|   N = N + 1;                                                                                        |T_BIG
+         38 M|   N = N + 1;                                                                                        |T_BIG
+         39 M|   N = N + 1;                                                                                        |T_BIG
+         40 M|   N = N + 1;                                                                                        |T_BIG
+         41 M|   N = N + 1;                                                                                        |T_BIG
+         42 M|   N = N + 1;                                                                                        |T_BIG
+         43 M|   N = N + 1;                                                                                        |T_BIG
+         44 M|   N = N + 1;                                                                                        |T_BIG
+         45 M|   N = N + 1;                                                                                        |T_BIG
+         46 M|   N = N + 1;                                                                                        |T_BIG
+         47 M|   N = N + 1;                                                                                        |T_BIG
+         48 M|   N = N + 1;                                                                                        |T_BIG
+         49 M|   N = N + 1;                                                                                        |T_BIG
+         50 M|   N = N + 1;                                                                                        |T_BIG
+         51 M|   N = N + 1;                                                                                        |T_BIG
+         52 M|   N = N + 1;                                                                                        |T_BIG
+         53 M|   N = N + 1;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 3
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+         54 M|   N = N + 1;                                                                                        |T_BIG
+         55 M|   N = N + 1;                                                                                        |T_BIG
+         56 M|   N = N + 1;                                                                                        |T_BIG
+         57 M|   N = N + 1;                                                                                        |T_BIG
+         58 M|   N = N + 1;                                                                                        |T_BIG
+         59 M|   N = N + 1;                                                                                        |T_BIG
+         60 M|   N = N + 1;                                                                                        |T_BIG
+         61 M|   N = N + 1;                                                                                        |T_BIG
+         62 M|   N = N + 1;                                                                                        |T_BIG
+         63 M|   N = N + 1;                                                                                        |T_BIG
+         64 M|   N = N + 1;                                                                                        |T_BIG
+         65 M|   N = N + 1;                                                                                        |T_BIG
+         66 M|   N = N + 1;                                                                                        |T_BIG
+         67 M|   N = N + 1;                                                                                        |T_BIG
+         68 M|   N = N + 1;                                                                                        |T_BIG
+         69 M|   N = N + 1;                                                                                        |T_BIG
+         70 M|   N = N + 1;                                                                                        |T_BIG
+         71 M|   N = N + 1;                                                                                        |T_BIG
+         72 M|   N = N + 1;                                                                                        |T_BIG
+         73 M|   N = N + 1;                                                                                        |T_BIG
+         74 M|   N = N + 1;                                                                                        |T_BIG
+         75 M|   N = N + 1;                                                                                        |T_BIG
+         76 M|   N = N + 1;                                                                                        |T_BIG
+         77 M|   N = N + 1;                                                                                        |T_BIG
+         78 M|   N = N + 1;                                                                                        |T_BIG
+         79 M|   N = N + 1;                                                                                        |T_BIG
+         80 M|   N = N + 1;                                                                                        |T_BIG
+         81 M|   N = N + 1;                                                                                        |T_BIG
+         82 M|   N = N + 1;                                                                                        |T_BIG
+         83 M|   N = N + 1;                                                                                        |T_BIG
+         84 M|   N = N + 1;                                                                                        |T_BIG
+         85 M|   N = N + 1;                                                                                        |T_BIG
+         86 M|   N = N + 1;                                                                                        |T_BIG
+         87 M|   N = N + 1;                                                                                        |T_BIG
+         88 M|   N = N + 1;                                                                                        |T_BIG
+         89 M|   N = N + 1;                                                                                        |T_BIG
+         90 M|   N = N + 1;                                                                                        |T_BIG
+         91 M|   N = N + 1;                                                                                        |T_BIG
+         92 M|   N = N + 1;                                                                                        |T_BIG
+         93 M|   N = N + 1;                                                                                        |T_BIG
+         94 M|   N = N + 1;                                                                                        |T_BIG
+         95 M|   N = N + 1;                                                                                        |T_BIG
+         96 M|   N = N + 1;                                                                                        |T_BIG
+         97 M|   N = N + 1;                                                                                        |T_BIG
+         98 M|   N = N + 1;                                                                                        |T_BIG
+         99 M|   N = N + 1;                                                                                        |T_BIG
+        100 M|   N = N + 1;                                                                                        |T_BIG
+        101 M|   N = N + 1;                                                                                        |T_BIG
+        102 M|   N = N + 1;                                                                                        |T_BIG
+        103 M|   N = N + 1;                                                                                        |T_BIG
+        104 M|   N = N + 1;                                                                                        |T_BIG
+        105 M|   N = N + 1;                                                                                        |T_BIG
+        106 M|   N = N + 1;                                                                                        |T_BIG
+        107 M|   N = N + 1;                                                                                        |T_BIG
+        108 M|   N = N + 1;                                                                                        |T_BIG
+        109 M|   N = N + 1;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 4
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+        110 M|   N = N + 1;                                                                                        |T_BIG
+        111 M|   N = N + 1;                                                                                        |T_BIG
+        112 M|   N = N + 1;                                                                                        |T_BIG
+        113 M|   N = N + 1;                                                                                        |T_BIG
+        114 M|   N = N + 1;                                                                                        |T_BIG
+        115 M|   N = N + 1;                                                                                        |T_BIG
+        116 M|   N = N + 1;                                                                                        |T_BIG
+        117 M|   N = N + 1;                                                                                        |T_BIG
+        118 M|   N = N + 1;                                                                                        |T_BIG
+        119 M|   N = N + 1;                                                                                        |T_BIG
+        120 M|   N = N + 1;                                                                                        |T_BIG
+        121 M|   N = N + 1;                                                                                        |T_BIG
+        122 M|   N = N + 1;                                                                                        |T_BIG
+        123 M|   N = N + 1;                                                                                        |T_BIG
+        124 M|   N = N + 1;                                                                                        |T_BIG
+        125 M|   N = N + 1;                                                                                        |T_BIG
+        126 M|   N = N + 1;                                                                                        |T_BIG
+        127 M|   N = N + 1;                                                                                        |T_BIG
+        128 M|   N = N + 1;                                                                                        |T_BIG
+        129 M|   N = N + 1;                                                                                        |T_BIG
+        130 M|   N = N + 1;                                                                                        |T_BIG
+        131 M|   N = N + 1;                                                                                        |T_BIG
+        132 M|   N = N + 1;                                                                                        |T_BIG
+        133 M|   N = N + 1;                                                                                        |T_BIG
+        134 M|   N = N + 1;                                                                                        |T_BIG
+        135 M|   N = N + 1;                                                                                        |T_BIG
+        136 M|   N = N + 1;                                                                                        |T_BIG
+        137 M|   N = N + 1;                                                                                        |T_BIG
+        138 M|   N = N + 1;                                                                                        |T_BIG
+        139 M|   N = N + 1;                                                                                        |T_BIG
+        140 M|   N = N + 1;                                                                                        |T_BIG
+        141 M|   N = N + 1;                                                                                        |T_BIG
+        142 M|   N = N + 1;                                                                                        |T_BIG
+        143 M|   N = N + 1;                                                                                        |T_BIG
+        144 M|   N = N + 1;                                                                                        |T_BIG
+        145 M|   N = N + 1;                                                                                        |T_BIG
+        146 M|   N = N + 1;                                                                                        |T_BIG
+        147 M|   N = N + 1;                                                                                        |T_BIG
+        148 M|   N = N + 1;                                                                                        |T_BIG
+        149 M|   N = N + 1;                                                                                        |T_BIG
+        150 M|   N = N + 1;                                                                                        |T_BIG
+        151 M|   N = N + 1;                                                                                        |T_BIG
+        152 M|   N = N + 1;                                                                                        |T_BIG
+        153 M|   N = N + 1;                                                                                        |T_BIG
+        154 M|   N = N + 1;                                                                                        |T_BIG
+        155 M|   N = N + 1;                                                                                        |T_BIG
+        156 M|   N = N + 1;                                                                                        |T_BIG
+        157 M|   N = N + 1;                                                                                        |T_BIG
+        158 M|   N = N + 1;                                                                                        |T_BIG
+        159 M|   N = N + 1;                                                                                        |T_BIG
+        160 M|   N = N + 1;                                                                                        |T_BIG
+        161 M|   N = N + 1;                                                                                        |T_BIG
+        162 M|   N = N + 1;                                                                                        |T_BIG
+        163 M|   N = N + 1;                                                                                        |T_BIG
+        164 M|   N = N + 1;                                                                                        |T_BIG
+        165 M|   N = N + 1;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 5
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+        166 M|   N = N + 1;                                                                                        |T_BIG
+        167 M|   N = N + 1;                                                                                        |T_BIG
+        168 M|   N = N + 1;                                                                                        |T_BIG
+        169 M|   N = N + 1;                                                                                        |T_BIG
+        170 M|   N = N + 1;                                                                                        |T_BIG
+        171 M|   N = N + 1;                                                                                        |T_BIG
+        172 M|   N = N + 1;                                                                                        |T_BIG
+        173 M|   N = N + 1;                                                                                        |T_BIG
+        174 M|   N = N + 1;                                                                                        |T_BIG
+        175 M|   N = N + 1;                                                                                        |T_BIG
+        176 M|   N = N + 1;                                                                                        |T_BIG
+        177 M|   N = N + 1;                                                                                        |T_BIG
+        178 M|   N = N + 1;                                                                                        |T_BIG
+        179 M|   N = N + 1;                                                                                        |T_BIG
+        180 M|   N = N + 1;                                                                                        |T_BIG
+        181 M|   N = N + 1;                                                                                        |T_BIG
+        182 M|   N = N + 1;                                                                                        |T_BIG
+        183 M|   N = N + 1;                                                                                        |T_BIG
+        184 M|   N = N + 1;                                                                                        |T_BIG
+        185 M|   N = N + 1;                                                                                        |T_BIG
+        186 M|   N = N + 1;                                                                                        |T_BIG
+        187 M|   N = N + 1;                                                                                        |T_BIG
+        188 M|   N = N + 1;                                                                                        |T_BIG
+        189 M|   N = N + 1;                                                                                        |T_BIG
+        190 M|   N = N + 1;                                                                                        |T_BIG
+        191 M|   N = N + 1;                                                                                        |T_BIG
+        192 M|   N = N + 1;                                                                                        |T_BIG
+        193 M|   N = N + 1;                                                                                        |T_BIG
+        194 M|   N = N + 1;                                                                                        |T_BIG
+        195 M|   N = N + 1;                                                                                        |T_BIG
+        196 M|   N = N + 1;                                                                                        |T_BIG
+        197 M|   N = N + 1;                                                                                        |T_BIG
+        198 M|   N = N + 1;                                                                                        |T_BIG
+        199 M|   N = N + 1;                                                                                        |T_BIG
+        200 M|   N = N + 1;                                                                                        |T_BIG
+        201 M|   N = N + 1;                                                                                        |T_BIG
+        202 M|   N = N + 1;                                                                                        |T_BIG
+        203 M|   N = N + 1;                                                                                        |T_BIG
+        204 M|   N = N + 1;                                                                                        |T_BIG
+        205 M|   N = N + 1;                                                                                        |T_BIG
+        206 M|   N = N + 1;                                                                                        |T_BIG
+        207 M|   N = N + 1;                                                                                        |T_BIG
+        208 M|   N = N + 1;                                                                                        |T_BIG
+        209 M|   N = N + 1;                                                                                        |T_BIG
+        210 M|   N = N + 1;                                                                                        |T_BIG
+        211 M|   N = N + 1;                                                                                        |T_BIG
+        212 M|   N = N + 1;                                                                                        |T_BIG
+        213 M|   N = N + 1;                                                                                        |T_BIG
+        214 M|   N = N + 1;                                                                                        |T_BIG
+        215 M|   N = N + 1;                                                                                        |T_BIG
+        216 M|   N = N + 1;                                                                                        |T_BIG
+        217 M|   N = N + 1;                                                                                        |T_BIG
+        218 M|   N = N + 1;                                                                                        |T_BIG
+        219 M|   N = N + 1;                                                                                        |T_BIG
+        220 M|   N = N + 1;                                                                                        |T_BIG
+        221 M|   N = N + 1;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 6
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+        222 M|   N = N + 1;                                                                                        |T_BIG
+        223 M|   N = N + 1;                                                                                        |T_BIG
+        224 M|   N = N + 1;                                                                                        |T_BIG
+        225 M|   N = N + 1;                                                                                        |T_BIG
+        226 M|   N = N + 1;                                                                                        |T_BIG
+        227 M|   N = N + 1;                                                                                        |T_BIG
+        228 M|   N = N + 1;                                                                                        |T_BIG
+        229 M|   N = N + 1;                                                                                        |T_BIG
+        230 M|   N = N + 1;                                                                                        |T_BIG
+        231 M|   N = N + 1;                                                                                        |T_BIG
+        232 M|   N = N + 1;                                                                                        |T_BIG
+        233 M|   N = N + 1;                                                                                        |T_BIG
+        234 M|   N = N + 1;                                                                                        |T_BIG
+        235 M|   N = N + 1;                                                                                        |T_BIG
+        236 M|   N = N + 1;                                                                                        |T_BIG
+        237 M|   N = N + 1;                                                                                        |T_BIG
+        238 M|   N = N + 1;                                                                                        |T_BIG
+        239 M|   N = N + 1;                                                                                        |T_BIG
+        240 M|   N = N + 1;                                                                                        |T_BIG
+        241 M|   N = N + 1;                                                                                        |T_BIG
+        242 M|   N = N + 1;                                                                                        |T_BIG
+        243 M|   N = N + 1;                                                                                        |T_BIG
+        244 M|   N = N + 1;                                                                                        |T_BIG
+        245 M|   N = N + 1;                                                                                        |T_BIG
+        246 M|   N = N + 1;                                                                                        |T_BIG
+        247 M|   N = N + 1;                                                                                        |T_BIG
+        248 M|   N = N + 1;                                                                                        |T_BIG
+        249 M|   N = N + 1;                                                                                        |T_BIG
+        250 M|   N = N + 1;                                                                                        |T_BIG
+        251 M|   N = N + 1;                                                                                        |T_BIG
+        252 M|   N = N + 1;                                                                                        |T_BIG
+        253 M|   N = N + 1;                                                                                        |T_BIG
+        254 M|   N = N + 1;                                                                                        |T_BIG
+        255 M|   N = N + 1;                                                                                        |T_BIG
+        256 M|   N = N + 1;                                                                                        |T_BIG
+        257 M|   N = N + 1;                                                                                        |T_BIG
+        258 M|   N = N + 1;                                                                                        |T_BIG
+        259 M|   N = N + 1;                                                                                        |T_BIG
+        260 M|   N = N + 1;                                                                                        |T_BIG
+        261 M|   N = N + 1;                                                                                        |T_BIG
+        262 M|   N = N + 1;                                                                                        |T_BIG
+        263 M|   N = N + 1;                                                                                        |T_BIG
+        264 M|   N = N + 1;                                                                                        |T_BIG
+        265 M|   N = N + 1;                                                                                        |T_BIG
+        266 M|   N = N + 1;                                                                                        |T_BIG
+        267 M|   N = N + 1;                                                                                        |T_BIG
+        268 M|   N = N + 1;                                                                                        |T_BIG
+        269 M|   N = N + 1;                                                                                        |T_BIG
+        270 M|   N = N + 1;                                                                                        |T_BIG
+        271 M|   N = N + 1;                                                                                        |T_BIG
+        272 M|   N = N + 1;                                                                                        |T_BIG
+        273 M|   N = N + 1;                                                                                        |T_BIG
+        274 M|   N = N + 1;                                                                                        |T_BIG
+        275 M|   N = N + 1;                                                                                        |T_BIG
+        276 M|   N = N + 1;                                                                                        |T_BIG
+        277 M|   N = N + 1;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 7
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+        278 M|   N = N + 1;                                                                                        |T_BIG
+        279 M|   N = N + 1;                                                                                        |T_BIG
+        280 M|   N = N + 1;                                                                                        |T_BIG
+        281 M|   N = N + 1;                                                                                        |T_BIG
+        282 M|   N = N + 1;                                                                                        |T_BIG
+        283 M|   N = N + 1;                                                                                        |T_BIG
+        284 M|   N = N + 1;                                                                                        |T_BIG
+        285 M|   N = N + 1;                                                                                        |T_BIG
+        286 M|   N = N + 1;                                                                                        |T_BIG
+        287 M|   N = N + 1;                                                                                        |T_BIG
+        288 M|   N = N + 1;                                                                                        |T_BIG
+        289 M|   N = N + 1;                                                                                        |T_BIG
+        290 M|   N = N + 1;                                                                                        |T_BIG
+        291 M|   N = N + 1;                                                                                        |T_BIG
+        292 M|   N = N + 1;                                                                                        |T_BIG
+        293 M|   N = N + 1;                                                                                        |T_BIG
+        294 M|   N = N + 1;                                                                                        |T_BIG
+        295 M|   N = N + 1;                                                                                        |T_BIG
+        296 M|   N = N + 1;                                                                                        |T_BIG
+        297 M|   N = N + 1;                                                                                        |T_BIG
+        298 M|   N = N + 1;                                                                                        |T_BIG
+        299 M|   N = N + 1;                                                                                        |T_BIG
+        300 M|   N = N + 1;                                                                                        |T_BIG
+        301 M|   N = N + 1;                                                                                        |T_BIG
+        302 M|   N = N + 1;                                                                                        |T_BIG
+        303 M|   N = N + 1;                                                                                        |T_BIG
+        304 M|   N = N + 1;                                                                                        |T_BIG
+        305 M|   N = N + 1;                                                                                        |T_BIG
+        306 M|   N = N + 1;                                                                                        |T_BIG
+        307 M|   N = N + 1;                                                                                        |T_BIG
+        308 M|   N = N + 1;                                                                                        |T_BIG
+        309 M|   N = N + 1;                                                                                        |T_BIG
+        310 M|   N = N + 1;                                                                                        |T_BIG
+        311 M|   N = N + 1;                                                                                        |T_BIG
+        312 M|   N = N + 1;                                                                                        |T_BIG
+        313 M|   N = N + 1;                                                                                        |T_BIG
+        314 M|   N = N + 1;                                                                                        |T_BIG
+        315 M|   N = N + 1;                                                                                        |T_BIG
+        316 M|   N = N + 1;                                                                                        |T_BIG
+        317 M|   N = N + 1;                                                                                        |T_BIG
+        318 M|   N = N + 1;                                                                                        |T_BIG
+        319 M|   N = N + 1;                                                                                        |T_BIG
+        320 M|   N = N + 1;                                                                                        |T_BIG
+        321 M|   N = N + 1;                                                                                        |T_BIG
+        322 M|   N = N + 1;                                                                                        |T_BIG
+        323 M|   N = N + 1;                                                                                        |T_BIG
+        324 M|   N = N + 1;                                                                                        |T_BIG
+        325 M|   N = N + 1;                                                                                        |T_BIG
+        326 M|   N = N + 1;                                                                                        |T_BIG
+        327 M|   N = N + 1;                                                                                        |T_BIG
+        328 M|   N = N + 1;                                                                                        |T_BIG
+        329 M|   N = N + 1;                                                                                        |T_BIG
+        330 M|   N = N + 1;                                                                                        |T_BIG
+        331 M|   N = N + 1;                                                                                        |T_BIG
+        332 M|   N = N + 1;                                                                                        |T_BIG
+        333 M|   N = N + 1;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 8
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+        334 M|   N = N + 1;                                                                                        |T_BIG
+        335 M|   N = N + 1;                                                                                        |T_BIG
+        336 M|   N = N + 1;                                                                                        |T_BIG
+        337 M|   N = N + 1;                                                                                        |T_BIG
+        338 M|   N = N + 1;                                                                                        |T_BIG
+        339 M|   N = N + 1;                                                                                        |T_BIG
+        340 M|   N = N + 1;                                                                                        |T_BIG
+        341 M|   N = N + 1;                                                                                        |T_BIG
+        342 M|   N = N + 1;                                                                                        |T_BIG
+        343 M|   N = N + 1;                                                                                        |T_BIG
+        344 M|   N = N + 1;                                                                                        |T_BIG
+        345 M|   N = N + 1;                                                                                        |T_BIG
+        346 M|   N = N + 1;                                                                                        |T_BIG
+        347 M|   N = N + 1;                                                                                        |T_BIG
+        348 M|   N = N + 1;                                                                                        |T_BIG
+        349 M|   N = N + 1;                                                                                        |T_BIG
+        350 M|   N = N + 1;                                                                                        |T_BIG
+        351 M|   N = N + 1;                                                                                        |T_BIG
+        352 M|   N = N + 1;                                                                                        |T_BIG
+        353 M|   N = N + 1;                                                                                        |T_BIG
+        354 M|   N = N + 1;                                                                                        |T_BIG
+        355 M|   N = N + 1;                                                                                        |T_BIG
+        356 M|   N = N + 1;                                                                                        |T_BIG
+        357 M|   N = N + 1;                                                                                        |T_BIG
+        358 M|   N = N + 1;                                                                                        |T_BIG
+        359 M|   N = N + 1;                                                                                        |T_BIG
+        360 M|   N = N + 1;                                                                                        |T_BIG
+        361 M|   N = N + 1;                                                                                        |T_BIG
+        362 M|   N = N + 1;                                                                                        |T_BIG
+        363 M|   N = N + 1;                                                                                        |T_BIG
+        364 M|   N = N + 1;                                                                                        |T_BIG
+        365 M|   N = N + 1;                                                                                        |T_BIG
+        366 M|   N = N + 1;                                                                                        |T_BIG
+        367 M|   N = N + 1;                                                                                        |T_BIG
+        368 M|   N = N + 1;                                                                                        |T_BIG
+        369 M|   N = N + 1;                                                                                        |T_BIG
+        370 M|   N = N + 1;                                                                                        |T_BIG
+        371 M|   N = N + 1;                                                                                        |T_BIG
+        372 M|   N = N + 1;                                                                                        |T_BIG
+        373 M|   N = N + 1;                                                                                        |T_BIG
+        374 M|   N = N + 1;                                                                                        |T_BIG
+        375 M|   N = N + 1;                                                                                        |T_BIG
+        376 M|   N = N + 1;                                                                                        |T_BIG
+        377 M|   N = N + 1;                                                                                        |T_BIG
+        378 M|   N = N + 1;                                                                                        |T_BIG
+        379 M|   N = N + 1;                                                                                        |T_BIG
+        380 M|   N = N + 1;                                                                                        |T_BIG
+        381 M|   N = N + 1;                                                                                        |T_BIG
+        382 M|   N = N + 1;                                                                                        |T_BIG
+        383 M|   N = N + 1;                                                                                        |T_BIG
+        384 M|   N = N + 1;                                                                                        |T_BIG
+        385 M|   N = N + 1;                                                                                        |T_BIG
+        386 M|   N = N + 1;                                                                                        |T_BIG
+        387 M|   N = N + 1;                                                                                        |T_BIG
+        388 M|   N = N + 1;                                                                                        |T_BIG
+        389 M|   N = N + 1;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 9
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+        390 M|   N = N + 1;                                                                                        |T_BIG
+        391 M|   N = N + 1;                                                                                        |T_BIG
+        392 M|   N = N + 1;                                                                                        |T_BIG
+        393 M|   N = N + 1;                                                                                        |T_BIG
+        394 M|   N = N + 1;                                                                                        |T_BIG
+        395 M|   N = N + 1;                                                                                        |T_BIG
+        396 M|   N = N + 1;                                                                                        |T_BIG
+        397 M|   N = N + 1;                                                                                        |T_BIG
+        398 M|   N = N + 1;                                                                                        |T_BIG
+        399 M|   N = N + 1;                                                                                        |T_BIG
+        400 M|   N = N + 1;                                                                                        |T_BIG
+        401 M|   N = N + 1;                                                                                        |T_BIG
+        402 M|   N = N + 1;                                                                                        |T_BIG
+        403 M|   N = N + 1;                                                                                        |T_BIG
+        404 M|   WRITE(6) N;                                                                                       |T_BIG
+        405 M| CLOSE T_BIG;                                                                                        |T_BIG
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 10
+
+
+
+**** C O M P I L A T I O N   L A Y O U T ****
+
+ T_BIG: PROGRAM;  
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 11
+
+
+
+S Y M B O L  &  C R O S S   R E F E R E N C E   T A B L E   L I S T I N G :
+
+         (CROSS REFERENCE FLAG KEY:  4 = ASSIGNMENT, 2 = REFERENCE, 1 = SUBSCRIPT USE, 0 = DEFINITION)
+
+ DCL  NAME          TYPE                          ATTRIBUTES & CROSS REFERENCE
+ 
+   2  N       INTEGER                            SINGLE, ALIGNED, STATIC   XREF: 0 0002  4 0003  6 0004  6 0005  6 0006  6 0007  
+                                                 6 0008  6 0009  6 0010  6 0011  6 0012  6 0013  6 0014  6 0015  6 0016  6 0017  
+                                                 6 0018  6 0019  6 0020  6 0021  6 0022  6 0023  6 0024  6 0025  6 0026  6 0027  
+                                                 6 0028  6 0029  6 0030  6 0031  6 0032  6 0033  6 0034  6 0035  6 0036  6 0037  
+                                                 6 0038  6 0039  6 0040  6 0041  6 0042  6 0043  6 0044  6 0045  6 0046  6 0047  
+                                                 6 0048  6 0049  6 0050  6 0051  6 0052  6 0053  6 0054  6 0055  6 0056  6 0057  
+                                                 6 0058  6 0059  6 0060  6 0061  6 0062  6 0063  6 0064  6 0065  6 0066  6 0067  
+                                                 6 0068  6 0069  6 0070  6 0071  6 0072  6 0073  6 0074  6 0075  6 0076  6 0077  
+                                                 6 0078  6 0079  6 0080  6 0081  6 0082  6 0083  6 0084  6 0085  6 0086  6 0087  
+                                                 6 0088  6 0089  6 0090  6 0091  6 0092  6 0093  6 0094  6 0095  6 0096  6 0097  
+                                                 6 0098  6 0099  6 0100  6 0101  6 0102  6 0103  6 0104  6 0105  6 0106  6 0107  
+                                                 6 0108  6 0109  6 0110  6 0111  6 0112  6 0113  6 0114  6 0115  6 0116  6 0117  
+                                                 6 0118  6 0119  6 0120  6 0121  6 0122  6 0123  6 0124  6 0125  6 0126  6 0127  
+                                                 6 0128  6 0129  6 0130  6 0131  6 0132  6 0133  6 0134  6 0135  6 0136  6 0137  
+                                                 6 0138  6 0139  6 0140  6 0141  6 0142  6 0143  6 0144  6 0145  6 0146  6 0147  
+                                                 6 0148  6 0149  6 0150  6 0151  6 0152  6 0153  6 0154  6 0155  6 0156  6 0157  
+                                                 6 0158  6 0159  6 0160  6 0161  6 0162  6 0163  6 0164  6 0165  6 0166  6 0167  
+                                                 6 0168  6 0169  6 0170  6 0171  6 0172  6 0173  6 0174  6 0175  6 0176  6 0177  
+                                                 6 0178  6 0179  6 0180  6 0181  6 0182  6 0183  6 0184  6 0185  6 0186  6 0187  
+                                                 6 0188  6 0189  6 0190  6 0191  6 0192  6 0193  6 0194  6 0195  6 0196  6 0197  
+                                                 6 0198  6 0199  6 0200  6 0201  6 0202  6 0203  6 0204  6 0205  6 0206  6 0207  
+                                                 6 0208  6 0209  6 0210  6 0211  6 0212  6 0213  6 0214  6 0215  6 0216  6 0217  
+                                                 6 0218  6 0219  6 0220  6 0221  6 0222  6 0223  6 0224  6 0225  6 0226  6 0227  
+                                                 6 0228  6 0229  6 0230  6 0231  6 0232  6 0233  6 0234  6 0235  6 0236  6 0237  
+                                                 6 0238  6 0239  6 0240  6 0241  6 0242  6 0243  6 0244  6 0245  6 0246  6 0247  
+                                                 6 0248  6 0249  6 0250  6 0251  6 0252  6 0253  6 0254  6 0255  6 0256  6 0257  
+                                                 6 0258  6 0259  6 0260  6 0261  6 0262  6 0263  6 0264  6 0265  6 0266  6 0267  
+                                                 6 0268  6 0269  6 0270  6 0271  6 0272  6 0273  6 0274  6 0275  6 0276  6 0277  
+                                                 6 0278  6 0279  6 0280  6 0281  6 0282  6 0283  6 0284  6 0285  6 0286  6 0287  
+                                                 6 0288  6 0289  6 0290  6 0291  6 0292  6 0293  6 0294  6 0295  6 0296  6 0297  
+                                                 6 0298  6 0299  6 0300  6 0301  6 0302  6 0303  6 0304  6 0305  6 0306  6 0307  
+                                                 6 0308  6 0309  6 0310  6 0311  6 0312  6 0313  6 0314  6 0315  6 0316  6 0317  
+                                                 6 0318  6 0319  6 0320  6 0321  6 0322  6 0323  6 0324  6 0325  6 0326  6 0327  
+                                                 6 0328  6 0329  6 0330  6 0331  6 0332  6 0333  6 0334  6 0335  6 0336  6 0337  
+                                                 6 0338  6 0339  6 0340  6 0341  6 0342  6 0343  6 0344  6 0345  6 0346  6 0347  
+                                                 6 0348  6 0349  6 0350  6 0351  6 0352  6 0353  6 0354  6 0355  6 0356  6 0357  
+                                                 6 0358  6 0359  6 0360  6 0361  6 0362  6 0363  6 0364  6 0365  6 0366  6 0367  
+                                                 6 0368  6 0369  6 0370  6 0371  6 0372  6 0373  6 0374  6 0375  6 0376  6 0377  
+                                                 6 0378  6 0379  6 0380  6 0381  6 0382  6 0383  6 0384  6 0385  6 0386  6 0387  
+                                                 6 0388  6 0389  6 0390  6 0391  6 0392  6 0393  6 0394  6 0395  6 0396  6 0397  
+                                                 6 0398  6 0399  6 0400  6 0401  6 0402  6 0403  2 0404  
+   1  T_BIG   PROGRAM                              XREF: 0 0001  
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    16:46:44.40     PAGE 12
+
+
+       OPTIONAL TABLE SIZES
+
+NAME       REQUESTED    USED
+^^^^       ^^^^^^^^^    ^^^^
+ 
+LITSTRINGS      2000       0
+SYMBOLS          200       2
+MACROSIZE        500       0
+XREFSIZE        2000     404
+BLOCKSUM         400       0
+
+
+CALLS TO SCAN        = 2423
+CALLS TO IDENTIFY    = 805
+NUMBER OF REDUCTIONS = 10457
+MAX STACK SIZE       = 6
+MAX IND. STACK SIZE  = 4
+END IND. STACK SIZE  = 1
+END ARRAY STACK SIZE = 0
+MAX EXT_ARRAY INDEX  = 1
+STATEMENT COUNT      = 405
+MINOR COMPACTIFIES   = 0
+MAJOR COMPACTIFIES   = 0
+REALLOCATIONS        = 0
+MAX NESTING DEPTH    = 1
+
+
+END OF HAL/S PHASE 1, DECEMBER 29, 2026.  CLOCK TIME = 16:46:44.70.
+
+405 CARDS WERE PROCESSED.
+NO ERRORS WERE DETECTED DURING PHASE 1 .
+
+
+
+
+TOTAL CPU TIME FOR PHASE 1      0:0:0.30.
+CPU TIME FOR PHASE 1 SET UP     0:0:0.01.
+CPU TIME FOR PHASE 1 PROCESSING 0:0:0.29.
+CPU TIME FOR PHASE 1 CLEAN UP   0:0:0.00.
+PROCESSING RATE: 83793 CARDS PER MINUTE.
+

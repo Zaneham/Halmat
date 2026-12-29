@@ -1,0 +1,203 @@
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    17:28:3.51     PAGE 1
+
+
+   HAL/S COMPILER PHASE 1 -- VERSION OF JUNE 8, 2024.  CLOCK TIME = 21:14:0.00.
+
+
+TODAY IS DECEMBER 29, 2026.  CLOCK TIME = 17:28:3.51.
+ 
+ PARM FIELD: SRN,LISTING2,HALMAT,NOTABLES
+
+
+ COMPLETE LIST OF COMPILE-TIME OPTIONS IN EFFECT
+
+
+       *** TYPE 1 OPTIONS ***
+ 
+        NOADDRS
+        NODECK
+        NODUMP
+          HALMAT
+        NOHIGHOPT
+          LFXI
+        NOLIST
+          LISTING2
+          MICROCODE
+        NOREGOPT
+        NOSDL
+        NOSREF
+          SRN
+        NOTABDMP
+        NOTABLES
+        NOTABLST
+        NOTEMPLATE
+        NOVARSYM
+          ZCON
+
+
+       *** TYPE 2 OPTIONS ***
+ 
+       BLOCKSUM = 400
+       CARDTYPE = 
+       COMPUNIT = 0
+            DSR = 1
+      LABELSIZE = 1200
+         LINECT = 59
+     LITSTRINGS = 2000
+      MACROSIZE = 500
+           MFID = 
+          PAGES = 2500
+        SYMBOLS = 200
+          TITLE = 
+       XREFSIZE = 2000
+ 
+
+ *** NO LANGUAGE SUBSET IN EFFECT ***
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    17:28:3.51     PAGE 2
+   SRN STMT                                                                  SOURCE                                                                  REVISION
+
+
+
+          1 M| T_LOOPS2:                                                                                           |T_LOOPS2
+          1 M| PROGRAM;                                                                                            |T_LOOPS2
+          2 M|   DECLARE INTEGER,                                                                                  |T_LOOPS2
+          2 M|             I, J, N, K;                                                                             |T_LOOPS2
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    17:28:3.51     PAGE 3
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+          3 M| BUMP:                                                                                               |BUMP
+          3 M| FUNCTION(A) INTEGER;                                                                                |BUMP
+          4 M|   DECLARE INTEGER,                                                                                  |BUMP
+          4 M|             A, T;                                                                                   |BUMP
+          5 M|   DO FOR T = 1 TO 3;                                                                                |BUMP
+          6 M| 1   IF T = 2 THEN                                                                                   |BUMP
+          7 M| 1     RETURN A + T;                                                                                 |BUMP
+          8 M|   END;                                                                                              |ST#5
+          9 M|   RETURN 0;                                                                                         |BUMP
+         10 M| CLOSE BUMP;                                                                                         |BUMP
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    17:28:3.51     PAGE 4
+   SRN STMT                                                  SOURCE                                                  CURRENT SCOPE
+
+         11 M|   N = 0;                                                                                            |T_LOOPS2
+         12 M|   DO FOR I = 1 TO 10 UNTIL N > 5;                                                                   |T_LOOPS2
+         13 M| 1   N = N + I;                                                                                      |T_LOOPS2
+         14 M|   END;                                                                                              |ST#12
+         15 M|   WRITE(6) N, I;                                                                                    |T_LOOPS2
+         16 M|   N = 0;                                                                                            |T_LOOPS2
+         17 M|   K = 3;                                                                                            |T_LOOPS2
+         18 M|   DO FOR I = K, K + 4, 2 K UNTIL N > 9;                                                             |T_LOOPS2
+         19 M| 1   N = N + I;                                                                                      |T_LOOPS2
+         20 M|   END;                                                                                              |ST#18
+         21 M|   WRITE(6) N;                                                                                       |T_LOOPS2
+         22 M|   N = 0;                                                                                            |T_LOOPS2
+         23 M|   DO FOR I = 1 TO 6;                                                                                |T_LOOPS2
+         24 M| 1   IF I = 3 THEN                                                                                   |T_LOOPS2
+         25 M| 1     REPEAT;                                                                                       |T_LOOPS2
+         26 M| 1   DO FOR J = 1 TO 5;                                                                              |T_LOOPS2
+         27 M| 2     IF J > 2 THEN                                                                                 |T_LOOPS2
+         28 M| 2       EXIT;                                                                                       |T_LOOPS2
+         29 M| 2     N = N + BUMP(J);                                                                              |T_LOOPS2
+         30 M| 1   END;                                                                                            |ST#26
+         31 M|   END;                                                                                              |ST#23
+         32 M|   WRITE(6) N;                                                                                       |T_LOOPS2
+         33 M|   N = 0;                                                                                            |T_LOOPS2
+         34 M|   DO UNTIL N > 3;                                                                                   |T_LOOPS2
+         35 M| 1   N = N + 1;                                                                                      |T_LOOPS2
+         36 M| 1   IF N = 2 THEN                                                                                   |T_LOOPS2
+         37 M| 1     REPEAT;                                                                                       |T_LOOPS2
+         38 M|   END;                                                                                              |ST#34
+         39 M|   WRITE(6) N;                                                                                       |T_LOOPS2
+         40 M|   N = 0;                                                                                            |T_LOOPS2
+         41 M|   DO;                                                                                               |T_LOOPS2
+         42 M| 1   N = 1;                                                                                          |T_LOOPS2
+         43 M| 1   EXIT;                                                                                           |T_LOOPS2
+         44 M| 1   N = 2;                                                                                          |T_LOOPS2
+         45 M|   END;                                                                                              |ST#41
+         46 M|   K = -2;                                                                                           |T_LOOPS2
+         47 M|   DO FOR I = 5 TO 0 BY K;                                                                           |T_LOOPS2
+         48 M| 1   N = N + I;                                                                                      |T_LOOPS2
+         49 M|   END;                                                                                              |ST#47
+         50 M|   WRITE(6) N, I;                                                                                    |T_LOOPS2
+         51 M| CLOSE T_LOOPS2;                                                                                     |T_LOOPS2
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    17:28:3.51     PAGE 5
+
+
+
+**** C O M P I L A T I O N   L A Y O U T ****
+
+ T_LOOPS2: PROGRAM;  
+
+    BUMP: FUNCTION; 
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    17:28:3.51     PAGE 6
+
+
+
+S Y M B O L  &  C R O S S   R E F E R E N C E   T A B L E   L I S T I N G :
+
+         (CROSS REFERENCE FLAG KEY:  4 = ASSIGNMENT, 2 = REFERENCE, 1 = SUBSCRIPT USE, 0 = DEFINITION)
+
+ DCL  NAME             TYPE                          ATTRIBUTES & CROSS REFERENCE
+ 
+   3  A          INTEGER                            SINGLE, ALIGNED, INPUT-PARM       XREF: 0 0003  0 0004  2 0007  
+   3  BUMP       INTEGER FUNCTION                   SINGLE    XREF: 0 0003  2 0029  
+   2  I          INTEGER                            SINGLE, ALIGNED, STATIC   XREF: 0 0002  4 0012  2 0013  2 0015  4 0018  2 0019  
+                                                    4 0023  2 0024  4 0047  2 0048  2 0050  
+   2  J          INTEGER                            SINGLE, ALIGNED, STATIC   XREF: 0 0002  4 0026  2 0027  2 0029  
+   2  K          INTEGER                            SINGLE, ALIGNED, STATIC   XREF: 0 0002  4 0017  2 0018  4 0046  2 0047  
+   2  N          INTEGER                            SINGLE, ALIGNED, STATIC   XREF: 0 0002  4 0011  2 0012  6 0013  2 0015  4 0016  
+                                                    2 0018  6 0019  2 0021  4 0022  6 0029  2 0032  4 0033  2 0034  6 0035  2 0036  
+                                                    2 0039  4 0040  4 0042  4 0044  6 0048  2 0050  
+   4  T          INTEGER                            SINGLE, ALIGNED, STATIC   XREF: 0 0004  4 0005  2 0006  2 0007  
+   1  T_LOOPS2   PROGRAM                              XREF: 0 0001  
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+  HAL/S REL32V0                T I T A N  S Y S T E M S  C O R P .                 DECEMBER 29, 2026    17:28:3.51     PAGE 7
+
+
+       OPTIONAL TABLE SIZES
+
+NAME       REQUESTED    USED
+^^^^       ^^^^^^^^^    ^^^^
+ 
+LITSTRINGS      2000       0
+SYMBOLS          200       8
+MACROSIZE        500       0
+XREFSIZE        2000      52
+BLOCKSUM         400       0
+
+
+CALLS TO SCAN        = 264
+CALLS TO IDENTIFY    = 61
+NUMBER OF REDUCTIONS = 894
+MAX STACK SIZE       = 12
+MAX IND. STACK SIZE  = 6
+END IND. STACK SIZE  = 1
+END ARRAY STACK SIZE = 0
+MAX EXT_ARRAY INDEX  = 1
+STATEMENT COUNT      = 51
+MINOR COMPACTIFIES   = 0
+MAJOR COMPACTIFIES   = 0
+REALLOCATIONS        = 0
+MAX NESTING DEPTH    = 2
+
+
+END OF HAL/S PHASE 1, DECEMBER 29, 2026.  CLOCK TIME = 17:28:3.58.
+
+47 CARDS WERE PROCESSED.
+NO ERRORS WERE DETECTED DURING PHASE 1 .
+
+
+
+
+TOTAL CPU TIME FOR PHASE 1      0:0:0.06.
+CPU TIME FOR PHASE 1 SET UP     0:0:0.03.
+CPU TIME FOR PHASE 1 PROCESSING 0:0:0.03.
+CPU TIME FOR PHASE 1 CLEAN UP   0:0:0.00.
+PROCESSING RATE: 94000 CARDS PER MINUTE.
+

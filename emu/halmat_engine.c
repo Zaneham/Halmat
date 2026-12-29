@@ -44,7 +44,7 @@ halmat_val_t halmat_resolve_operand(halmat_t *H, uint32_t operand_word)
         break;
 
     case QUAL_VAC:
-        return H->vac[VAC_SLOT(data)];
+        return H->vac[VAC_SLOT(H->pc - H->pc % HALMAT_BLOCK_WORDS + data)];
 
     case QUAL_IMD:
         v.type = HTYPE_INTEGER;
