@@ -1,0 +1,49 @@
+1  H A L   C O M P I L A T I O N   --   P H A S E   1   --   U N F O R M A T T E D   S O U R C E   L I S T I N G             PAGE 1
+-      1 M| T_LOOPS2: PROGRAM;                                                             | 1    T_LOOPS2
+0      1 M|    DECLARE INTEGER, I, J, N, K;                                                | 2    T_LOOPS2
+0      2 M|    BUMP: FUNCTION(A) INTEGER;                                                  | 3    BUMP
+0      3 M|       DECLARE INTEGER, A, T;                                                   | 4    BUMP
+0      4 M|       DO FOR T = 1 TO 3;                                                       | 5    BUMP
+0      5 M|          IF T = 2 THEN RETURN A + T;                                           | 6    BUMP
+0      7 M|       END;                                                                     | 7    BUMP
+0      8 M|       RETURN 0;                                                                | 8    BUMP
+0      9 M|    CLOSE BUMP;                                                                 | 9    BUMP
+0     10 M|    N = 0;                                                                      | 10   T_LOOPS2
+0     11 M|    DO FOR I = 1 TO 10 UNTIL N > 5;                                             | 11   T_LOOPS2
+0     12 M|       N = N + I;                                                               | 12   T_LOOPS2
+0     13 M|    END;                                                                        | 13   T_LOOPS2
+0     14 M|    WRITE(6) N, I;                                                              | 14   T_LOOPS2
+0     15 M|    N = 0;                                                                      | 15   T_LOOPS2
+0     16 M|    K = 3;                                                                      | 16   T_LOOPS2
+0     17 M|    DO FOR I = K, K + 4, 2 K UNTIL N > 9;                                       | 17   T_LOOPS2
+0     18 M|       N = N + I;                                                               | 18   T_LOOPS2
+0     19 M|    END;                                                                        | 19   T_LOOPS2
+0     20 M|    WRITE(6) N;                                                                 | 20   T_LOOPS2
+0     21 M|    N = 0;                                                                      | 21   T_LOOPS2
+0     22 M|    DO FOR I = 1 TO 6;                                                          | 22   T_LOOPS2
+0     23 M|       IF I = 3 THEN REPEAT;                                                    | 23   T_LOOPS2
+0     25 M|       DO FOR J = 1 TO 5;                                                       | 24   T_LOOPS2
+0     26 M|          IF J > 2 THEN EXIT;                                                   | 25   T_LOOPS2
+0     28 M|          N = N + BUMP(J);                                                      | 26   T_LOOPS2
+0     29 M|       END;                                                                     | 27   T_LOOPS2
+0     30 M|    END;                                                                        | 28   T_LOOPS2
+1  H A L   C O M P I L A T I O N   --   P H A S E   1   --   U N F O R M A T T E D   S O U R C E   L I S T I N G             PAGE 2
+-     31 M|    WRITE(6) N;                                                                 | 29   T_LOOPS2
+0     32 M|    N = 0;                                                                      | 30   T_LOOPS2
+0     33 M|    DO UNTIL N > 3;                                                             | 31   T_LOOPS2
+0     34 M|       N = N + 1;                                                               | 32   T_LOOPS2
+0     35 M|       IF N = 2 THEN REPEAT;                                                    | 33   T_LOOPS2
+0     37 M|    END;                                                                        | 34   T_LOOPS2
+0     38 M|    WRITE(6) N;                                                                 | 35   T_LOOPS2
+0     39 M|    N = 0;                                                                      | 36   T_LOOPS2
+0     40 M|    DO;                                                                         | 37   T_LOOPS2
+0     41 M|       N = 1;                                                                   | 38   T_LOOPS2
+0     42 M|       EXIT;                                                                    | 39   T_LOOPS2
+0     43 M|       N = 2;                                                                   | 40   T_LOOPS2
+0     44 M|    END;                                                                        | 41   T_LOOPS2
+0     45 M|    K = -2;                                                                     | 42   T_LOOPS2
+0     46 M|    DO FOR I = 5 TO 0 BY K;                                                     | 43   T_LOOPS2
+0     47 M|       N = N + I;                                                               | 44   T_LOOPS2
+0     48 M|    END;                                                                        | 45   T_LOOPS2
+0     49 M|    WRITE(6) N, I;                                                              | 46   T_LOOPS2
+0     50 M| CLOSE T_LOOPS2;                                                                | 47   T_LOOPS2

@@ -57,5 +57,6 @@ test-all: yaHALMAT
 	@echo "=== test_array ===" && ./yaHALMAT ../data/out_array/halmat.bin
 	@echo "=== test_matrix ===" && ./yaHALMAT ../data/out_matrix/halmat.bin
 	@echo "=== test_big ===" && ./yaHALMAT ../data/out_big/halmat.bin
+	@echo "=== test_loops ===" && ./yaHALMAT ../data/out_loops/halmat.bin
 
 .PHONY: clean test-disasm test-simple test-ifelse test-while test-all

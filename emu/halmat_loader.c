@@ -124,6 +124,18 @@ void halmat_build_flow_table(halmat_t *H)
                         H->flow[flow_num] = i;
                 }
 
+                if (numop >= 1) {
+                    uint32_t f = HALMAT_DATA(H->code[i + 1]);
+                    uint32_t next = i + numop + 1;
+                    if ((pop == POP_ETST || pop == POP_EFOR || pop == POP_ESMP ||
+                         pop == POP_ECAS) && f < HALMAT_MAX_FLOW)
+                        H->flow[f] = next;
+                    if (pop == POP_EFOR && f + 1 < HALMAT_MAX_FLOW)
+                        H->flow[f + 1] = i;
+                    if (pop == POP_DTST && f + 1 < HALMAT_MAX_FLOW)
+                        H->flow[f + 1] = next;
+                }
+
                 i += numop + 1;
             } else {
                 i++;

@@ -29,6 +29,117 @@ static uint32_t scan_forward(halmat_t *H, uint32_t start,
     return H->code_len; /* not found */
 }
 
+static uint32_t find_op(halmat_t *H, uint32_t start, uint32_t pop, uint32_t tagbit)
+{
+    uint32_t scan = start;
+    while (scan < H->code_len) {
+        uint32_t w = H->code[scan];
+        if (HALMAT_IS_OP(w)) {
+            if (HALMAT_POPCODE(w) == pop && (HALMAT_TAG(w) & tagbit) == tagbit)
+                return scan;
+            scan += HALMAT_NUMOP(w) + 1;
+        } else {
+            scan++;
+        }
+    }
+    return H->code_len;
+}
+
+static uint32_t loop_base(halmat_t *H)
+{
+    return H->frame_depth ? H->frames[H->frame_depth - 1].loop_base : 0;
+}
+
+static void unwind(halmat_t *H)
+{
+    uint32_t base = loop_base(H);
+    while (H->loop_depth > base) {
+        loop_info_t *l = &H->loops[H->loop_depth - 1];
+        if (l->end_addr == 0 || (H->pc >= l->cmp_addr && H->pc < l->end_addr))
+            break;
+        H->loop_depth--;
+    }
+}
+
+static void unwind_to(halmat_t *H, uint32_t flow_num)
+{
+    uint32_t base = loop_base(H);
+    uint32_t d = H->loop_depth;
+    while (d > base && H->loops[d - 1].flow_num != flow_num)
+        d--;
+    if (d > base)
+        H->loop_depth = d;
+}
+
+static void loop_exit(halmat_t *H, uint32_t numop, uint32_t inc_pop, uint32_t dec_pop)
+{
+    loop_info_t *loop = &H->loops[H->loop_depth - 1];
+    uint32_t exit_addr = loop->end_addr;
+    if (exit_addr == 0) {
+        uint32_t e = scan_forward(H, H->pc + numop + 1, inc_pop, dec_pop);
+        exit_addr = (e < H->code_len) ? e + HALMAT_NUMOP(H->code[e]) + 1
+                                      : H->pc + numop + 1;
+    }
+    H->pc = exit_addr;
+    H->loop_depth--;
+}
+
+static double num_val(halmat_val_t v)
+{
+    switch (v.type) {
+    case HTYPE_INTEGER: return (double)v.v.integer;
+    case HTYPE_BIT:     return (double)v.v.bits;
+    default:            return v.v.scalar;
+    }
+}
+
+static double for_get(halmat_t *H, uint32_t syt)
+{
+    return (syt < HALMAT_MAX_SYT) ? num_val(H->syt[syt].val) : 0.0;
+}
+
+static void for_set(halmat_t *H, uint32_t syt, double x)
+{
+    if (syt >= HALMAT_MAX_SYT) return;
+    syt_entry_t *lv = &H->syt[syt];
+    if (lv->declared && lv->val.type == HTYPE_INTEGER) {
+        int32_t v = (int32_t)round(x);
+        if (lv->val.precision == HPREC_SINGLE)
+            v = (int32_t)(int16_t)v;
+        lv->val.v.integer = v;
+    } else {
+        lv->val.type = HTYPE_SCALAR;
+        lv->val.v.scalar = x;
+    }
+    lv->allocated = 1;
+}
+
+static void until_skip(halmat_t *H, loop_info_t *loop)
+{
+    if (!loop->first) return;
+    loop->first = 0;
+    uint32_t cfor = find_op(H, H->pc, POP_CFOR, 0);
+    if (cfor < H->code_len)
+        H->pc = cfor + HALMAT_NUMOP(H->code[cfor]) + 1;
+}
+
+static void for_test(halmat_t *H, loop_info_t *loop)
+{
+    uint32_t dfor = loop->cmp_addr;
+    uint32_t numop = HALMAT_NUMOP(H->code[dfor]);
+    double cur = for_get(H, HALMAT_DATA(H->code[dfor + 2]));
+    int go = (loop->incr >= 0) ? (cur <= loop->final)
+                                : (cur >= loop->final);
+
+    if (!go) {
+        H->pc = dfor;
+        loop_exit(H, numop, POP_DFOR, POP_EFOR);
+        return;
+    }
+    H->pc = dfor + numop + 1;
+    until_skip(H, loop);
+}
+
 int halmat_exec_class0(halmat_t *H, uint32_t popcode, uint32_t numop, uint32_t tag)
 {
     switch (popcode) {
@@ -84,6 +195,7 @@ int halmat_exec_class0(halmat_t *H, uint32_t popcode, uint32_t numop, uint32_t t
     case POP_CLOS:
         if (H->frame_depth > 0) {
             call_frame_t *f = &H->frames[--H->frame_depth];
+            H->loop_depth = f->loop_base;
             H->pc = f->return_pc;
             return HALMAT_OK;
         }
@@ -104,6 +216,7 @@ int halmat_exec_class0(halmat_t *H, uint32_t popcode, uint32_t numop, uint32_t t
         if (!cond_val) {
             if (target_flow < HALMAT_MAX_FLOW && H->flow[target_flow] != 0) {
                 H->pc = H->flow[target_flow];
+                unwind(H);
             }
         }
         return HALMAT_OK;
@@ -114,6 +227,7 @@ int halmat_exec_class0(halmat_t *H, uint32_t popcode, uint32_t numop, uint32_t t
         uint32_t target_flow = HALMAT_DATA(H->code[H->pc + 1]);
         if (target_flow < HALMAT_MAX_FLOW && H->flow[target_flow] != 0) {
             H->pc = H->flow[target_flow];
+            unwind(H);
         } else {
             ADVANCE();
         }
@@ -124,308 +238,150 @@ int halmat_exec_class0(halmat_t *H, uint32_t popcode, uint32_t numop, uint32_t t
         ADVANCE();
         return HALMAT_OK;
 
-    case POP_DSMP: {
-        if (numop >= 1) {
-            uint32_t flow_num = HALMAT_DATA(H->code[H->pc + 1]);
-            if (flow_num < HALMAT_MAX_FLOW)
-                H->flow[flow_num] = H->pc;
-        }
-        ADVANCE();
-        return HALMAT_OK;
-    }
-
+    case POP_DSMP:
     case POP_ESMP:
         ADVANCE();
         return HALMAT_OK;
 
     case POP_DTST: {
-        /* TAG=0: WHILE (test at top), TAG=1: UNTIL (skip first test) */
         if (numop < 1) { ADVANCE(); return HALMAT_OK; }
         uint32_t flow_num = HALMAT_DATA(H->code[H->pc + 1]);
-        uint32_t cmp_addr = H->pc + numop + 1; /* comparison starts here */
 
-        /* Push loop info */
+        unwind(H);
         if (H->loop_depth >= HALMAT_MAX_LOOPS) {
             fprintf(stderr, "halmat: loop stack overflow at PC=%u\n", H->pc);
             return HALMAT_ERR_STACK;
         }
         loop_info_t *loop = &H->loops[H->loop_depth++];
+        memset(loop, 0, sizeof(*loop));
         loop->flow_num = flow_num;
-        loop->cmp_addr = cmp_addr;
+        loop->cmp_addr = H->pc + numop + 1;
         loop->tag = tag;
+        loop->end_addr = (flow_num < HALMAT_MAX_FLOW) ? H->flow[flow_num] : 0;
 
-        if (flow_num < HALMAT_MAX_FLOW)
-            H->flow[flow_num] = cmp_addr;
-
-        if (tag == 1) {
-            /* UNTIL: skip first test, jump to body */
-            uint32_t scan = cmp_addr;
-            while (scan < H->code_len) {
-                uint32_t w = H->code[scan];
-                if (HALMAT_IS_OP(w)) {
-                    uint32_t pop = HALMAT_POPCODE(w);
-                    uint32_t n   = HALMAT_NUMOP(w);
-                    if (pop == POP_CTST) {
-                        H->pc = scan + n + 1; /* body starts after CTST */
-                        return HALMAT_OK;
-                    }
-                    scan += n + 1;
-                } else {
-                    scan++;
-                }
+        if (tag & 1) {
+            uint32_t ctst = find_op(H, loop->cmp_addr, POP_CTST, 0);
+            if (ctst < H->code_len) {
+                H->pc = ctst + HALMAT_NUMOP(H->code[ctst]) + 1;
+                return HALMAT_OK;
             }
         }
-
-        H->pc = cmp_addr;
+        ADVANCE();
         return HALMAT_OK;
     }
 
-    case POP_CTST: {
-        if (numop < 1) { ADVANCE(); return HALMAT_OK; }
-
-        halmat_val_t cond = halmat_resolve_operand(H, H->code[H->pc + 1]);
-        int cond_val = cond.v.integer;
-
-        int should_exit;
-        if (H->loop_depth > 0 && H->loops[H->loop_depth - 1].tag == 1)
-            should_exit = cond_val;     /* UNTIL: exit if TRUE */
-        else
-            should_exit = !cond_val;    /* WHILE: exit if FALSE */
-
-        if (should_exit) {
-            uint32_t exit_addr = scan_forward(H, H->pc + numop + 1,
-                                              POP_DTST, POP_ETST);
-            if (exit_addr < H->code_len) {
-                uint32_t n = HALMAT_NUMOP(H->code[exit_addr]);
-                H->pc = exit_addr + n + 1;
-            } else {
-                ADVANCE();
-            }
-            if (H->loop_depth > 0)
-                H->loop_depth--;
+    case POP_CTST:
+    case POP_CFOR: {
+        if (numop < 1 || H->loop_depth <= loop_base(H)) {
+            ADVANCE();
             return HALMAT_OK;
         }
+        halmat_val_t cond = halmat_resolve_operand(H, H->code[H->pc + 1]);
+        int cond_val = cond.v.integer;
+        int should_exit = (tag & 1) ? cond_val : !cond_val;
 
+        if (should_exit) {
+            loop_exit(H, numop, popcode == POP_CTST ? POP_DTST : POP_DFOR,
+                      popcode == POP_CTST ? POP_ETST : POP_EFOR);
+            return HALMAT_OK;
+        }
         ADVANCE();
         return HALMAT_OK;
     }
 
     case POP_ETST: {
-        if (H->loop_depth > 0) {
-            loop_info_t *loop = &H->loops[H->loop_depth - 1];
-            H->pc = loop->cmp_addr;
-        } else {
+        if (numop >= 1)
+            unwind_to(H, HALMAT_DATA(H->code[H->pc + 1]));
+        if (H->loop_depth > loop_base(H))
+            H->pc = H->loops[H->loop_depth - 1].cmp_addr;
+        else
             ADVANCE();
-        }
         return HALMAT_OK;
     }
 
     case POP_DFOR: {
+        if (numop < 2) { ADVANCE(); return HALMAT_OK; }
         uint32_t flow_num = HALMAT_DATA(H->code[H->pc + 1]);
-        uint32_t loop_var = (numop >= 2) ? HALMAT_DATA(H->code[H->pc + 2]) : 0;
+        uint32_t loop_var = HALMAT_DATA(H->code[H->pc + 2]);
 
+        unwind(H);
         if (H->loop_depth >= HALMAT_MAX_LOOPS) {
             fprintf(stderr, "halmat: loop stack overflow at PC=%u\n", H->pc);
             return HALMAT_ERR_STACK;
         }
-
-        if (flow_num < HALMAT_MAX_FLOW)
-            H->flow[flow_num] = H->pc;
-
-        if (numop == 2) {
-            /* Discrete FOR: values from subsequent AFOR operators */
-            uint32_t scan = H->pc + numop + 1;
-            halmat_val_t first_val;
-            memset(&first_val, 0, sizeof(first_val));
-            int found_afor = 0;
-            while (scan < H->code_len) {
-                uint32_t w = H->code[scan];
-                if (HALMAT_IS_OP(w) && HALMAT_POPCODE(w) == POP_AFOR) {
-                    uint32_t n = HALMAT_NUMOP(w);
-                    if (n >= 1)
-                        first_val = halmat_resolve_operand(H, H->code[scan + 1]);
-                    found_afor = 1;
-                    break;
-                }
-                if (HALMAT_IS_OP(w)) break; /* non-AFOR = no discrete values */
-                scan++;
-            }
-
-            if (!found_afor) { ADVANCE(); return HALMAT_OK; }
-
-            if (loop_var < HALMAT_MAX_SYT) {
-                H->syt[loop_var].val = first_val;
-                H->syt[loop_var].allocated = 1;
-            }
-
-            loop_info_t *loop = &H->loops[H->loop_depth++];
-            loop->flow_num = flow_num;
-            loop->cmp_addr = H->pc;
-            loop->tag = tag;
-            loop->is_discrete = 1;
-            loop->discrete_idx = 0;
-
-            scan = H->pc + numop + 1;
-            while (scan < H->code_len) {
-                uint32_t w = H->code[scan];
-                if (HALMAT_IS_OP(w) && HALMAT_POPCODE(w) == POP_AFOR) {
-                    uint32_t n = HALMAT_NUMOP(w);
-                    scan += n + 1;
-                } else {
-                    break;
-                }
-            }
-            H->pc = scan;
-            return HALMAT_OK;
-        }
-
-        if (numop < 3) { ADVANCE(); return HALMAT_OK; }
-
-        halmat_val_t init_val = halmat_resolve_operand(H, H->code[H->pc + 3]);
-        halmat_val_t final_val = (numop >= 4) ?
-            halmat_resolve_operand(H, H->code[H->pc + 4]) : init_val;
-        halmat_val_t incr_val;
-        memset(&incr_val, 0, sizeof(incr_val));
-        if (numop >= 5) {
-            incr_val = halmat_resolve_operand(H, H->code[H->pc + 5]);
-        } else {
-            incr_val.type = HTYPE_SCALAR;
-            incr_val.v.scalar = 1.0;
-        }
-
-        if (loop_var < HALMAT_MAX_SYT) {
-            syt_entry_t *lv = &H->syt[loop_var];
-            uint8_t want = lv->declared ? lv->val.type : HTYPE_SCALAR;
-            if (want == HTYPE_INTEGER) {
-                /* SCALAR -> INTEGER rounds half away from zero, matching
-                 * class6 to_int(); FOR bounds follow the same rule. */
-                int32_t v = (init_val.type == HTYPE_SCALAR)
-                    ? (int32_t)round(init_val.v.scalar) : init_val.v.integer;
-                if (lv->val.precision == HPREC_SINGLE)
-                    v = (int32_t)(int16_t)v;
-                lv->val.type = HTYPE_INTEGER;
-                lv->val.v.integer = v;
-            } else {
-                lv->val.type = HTYPE_SCALAR;
-                lv->val.v.scalar = (init_val.type == HTYPE_INTEGER)
-                    ? (double)init_val.v.integer : init_val.v.scalar;
-            }
-            lv->allocated = 1;
-        }
-
         loop_info_t *loop = &H->loops[H->loop_depth++];
+        memset(loop, 0, sizeof(*loop));
         loop->flow_num = flow_num;
         loop->cmp_addr = H->pc;
         loop->tag = tag;
-        loop->is_discrete = 0;
-        loop->discrete_idx = 0;
+        loop->end_addr = (flow_num < HALMAT_MAX_FLOW) ? H->flow[flow_num] : 0;
+        loop->first = (tag >> 4) & 1;
 
-        double cur = init_val.v.scalar;
-        double fin = final_val.v.scalar;
-        double inc = incr_val.v.scalar;
-        if ((inc > 0 && cur > fin) || (inc < 0 && cur < fin)) {
-            uint32_t exit_addr = scan_forward(H, H->pc + numop + 1,
-                                              POP_DFOR, POP_EFOR);
-            if (exit_addr < H->code_len) {
-                uint32_t n = HALMAT_NUMOP(H->code[exit_addr]);
-                H->pc = exit_addr + n + 1;
-            } else {
-                ADVANCE();
-            }
+        if ((tag & 3) == 0) {
+            loop->is_discrete = 1;
+            ADVANCE();
+            return HALMAT_OK;
+        }
+        if (numop < 4) {
             H->loop_depth--;
+            ADVANCE();
             return HALMAT_OK;
         }
 
-        ADVANCE();
+        loop->final = num_val(halmat_resolve_operand(H, H->code[H->pc + 4]));
+        loop->incr = ((tag & 3) == 2 && numop >= 5)
+            ? num_val(halmat_resolve_operand(H, H->code[H->pc + 5])) : 1.0;
+        for_set(H, loop_var,
+                num_val(halmat_resolve_operand(H, H->code[H->pc + 3])));
+        for_test(H, loop);
         return HALMAT_OK;
     }
 
     case POP_EFOR: {
-        if (H->loop_depth == 0) { ADVANCE(); return HALMAT_OK; }
+        if (numop >= 1)
+            unwind_to(H, HALMAT_DATA(H->code[H->pc + 1]));
+        if (H->loop_depth <= loop_base(H)) { ADVANCE(); return HALMAT_OK; }
         loop_info_t *loop = &H->loops[H->loop_depth - 1];
 
-        uint32_t dfor_addr = loop->cmp_addr;
-        uint32_t dfor_numop = HALMAT_NUMOP(H->code[dfor_addr]);
-        uint32_t loop_var = HALMAT_DATA(H->code[dfor_addr + 2]);
-
         if (loop->is_discrete) {
-            loop->discrete_idx++;
-
-            uint32_t scan = dfor_addr + dfor_numop + 1;
-            uint32_t afor_idx = 0;
-            uint32_t body_start = scan;
-            int found = 0;
-
-            while (scan < H->code_len) {
-                uint32_t w = H->code[scan];
-                if (HALMAT_IS_OP(w) && HALMAT_POPCODE(w) == POP_AFOR) {
-                    uint32_t n = HALMAT_NUMOP(w);
-                    if (afor_idx == loop->discrete_idx) {
-                        if (n >= 1 && loop_var < HALMAT_MAX_SYT) {
-                            H->syt[loop_var].val =
-                                halmat_resolve_operand(H, H->code[scan + 1]);
-                        }
-                        found = 1;
-                    }
-                    afor_idx++;
-                    scan += n + 1;
-                    body_start = scan;
-                } else {
-                    break;
-                }
-            }
-
-            if (!found) {
+            if (loop->link) {
+                H->pc = loop->link;
+            } else {
                 H->loop_depth--;
                 ADVANCE();
-                return HALMAT_OK;
             }
-
-            H->pc = body_start;
             return HALMAT_OK;
         }
 
-        halmat_val_t final_val = (dfor_numop >= 4) ?
-            halmat_resolve_operand(H, H->code[dfor_addr + 4]) :
-            halmat_resolve_operand(H, H->code[dfor_addr + 3]);
-        halmat_val_t incr_val;
-        memset(&incr_val, 0, sizeof(incr_val));
-        if (dfor_numop >= 5) {
-            incr_val = halmat_resolve_operand(H, H->code[dfor_addr + 5]);
-        } else {
-            incr_val.type = HTYPE_SCALAR;
-            incr_val.v.scalar = 1.0;
-        }
-
-        if (loop_var < HALMAT_MAX_SYT) {
-            H->syt[loop_var].val.v.scalar += incr_val.v.scalar;
-            double cur = H->syt[loop_var].val.v.scalar;
-            double fin = final_val.v.scalar;
-            double inc = incr_val.v.scalar;
-
-            int done;
-            if (inc > 0)
-                done = (cur > fin);
-            else if (inc < 0)
-                done = (cur < fin);
-            else
-                done = 1; /* zero increment — prevent infinite loop */
-
-            if (done) {
-                H->loop_depth--;
-                ADVANCE();
-                return HALMAT_OK;
-            }
-        }
-
-        H->pc = dfor_addr + dfor_numop + 1;
+        uint32_t loop_var = HALMAT_DATA(H->code[loop->cmp_addr + 2]);
+        for_set(H, loop_var, for_get(H, loop_var) + loop->incr);
+        for_test(H, loop);
         return HALMAT_OK;
     }
 
-    case POP_CFOR:
-    case POP_AFOR:
-        ADVANCE();
+    case POP_AFOR: {
+        if (numop < 1 || H->loop_depth <= loop_base(H)) {
+            ADVANCE();
+            return HALMAT_OK;
+        }
+        loop_info_t *loop = &H->loops[H->loop_depth - 1];
+        uint32_t loop_var = HALMAT_DATA(H->code[loop->cmp_addr + 2]);
+        uint32_t next = H->pc + numop + 1;
+
+        for_set(H, loop_var,
+                num_val(halmat_resolve_operand(H, H->code[H->pc + 1])));
+        if (tag & 1) {
+            loop->link = 0;
+        } else {
+            uint32_t last = find_op(H, next, POP_AFOR, 1);
+            loop->link = next;
+            if (last < H->code_len)
+                next = last + HALMAT_NUMOP(H->code[last]) + 1;
+        }
+        H->pc = next;
+        until_skip(H, loop);
         return HALMAT_OK;
+    }
 
     case POP_DCAS: {
         if (numop < 2) { ADVANCE(); return HALMAT_OK; }
@@ -583,6 +539,7 @@ int halmat_exec_class0(halmat_t *H, uint32_t popcode, uint32_t numop, uint32_t t
         call_frame_t *f = &H->frames[H->frame_depth++];
         f->return_pc = H->pc + numop + 1;
         f->call_addr = H->pc;
+        f->loop_base = H->loop_depth;
 
         /* Args → consecutive SYT entries after the func/proc SYT */
         for (int i = 0; i < H->io.nargs && i < 16; i++) {
@@ -628,6 +585,7 @@ int halmat_exec_class0(halmat_t *H, uint32_t popcode, uint32_t numop, uint32_t t
         }
         if (H->frame_depth > 0) {
             call_frame_t *f = &H->frames[--H->frame_depth];
+            H->loop_depth = f->loop_base;
             H->pc = f->return_pc;
         } else {
             ADVANCE();

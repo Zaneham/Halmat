@@ -63,6 +63,7 @@ typedef struct {
     uint32_t call_addr;    /* FCAL/PCAL address, for storing return VAC */
     uint32_t syt_base;
     uint32_t vac_snapshot;
+    uint32_t loop_base;
 } call_frame_t;
 
 typedef struct {
@@ -75,8 +76,12 @@ typedef struct {
     uint32_t flow_num;
     uint32_t cmp_addr;       /* DFOR/DTST address (loop-back target) */
     uint32_t tag;            /* 0=WHILE, 1=UNTIL */
-    uint32_t discrete_idx;
     uint32_t is_discrete;
+    uint32_t end_addr;       /* first word past the loop; 0 = unknown */
+    uint32_t link;           /* discrete FOR: resume address, 0 = last value */
+    uint32_t first;          /* FOR ... UNTIL: test not yet armed */
+    double   final;
+    double   incr;
 } loop_info_t;
 
 #define HALMAT_MAX_IO_ARGS 64
